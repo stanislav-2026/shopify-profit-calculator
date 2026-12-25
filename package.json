@@ -1,0 +1,41 @@
+{
+  "name": "shopify-profit-calculator",
+  "version": "1.0.0",
+  "description": "Calculates profit per order and per month for an online store after product cost, fulfilment, payment fees, refunds, advertising and fixed monthly costs, with break-even ROAS.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/shopify-profit-calculator/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "shopify",
+    "ecommerce",
+    "profit-calculator",
+    "roas",
+    "marketing-calculator"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

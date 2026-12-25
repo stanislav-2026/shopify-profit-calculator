@@ -1,0 +1,158 @@
+{
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "SHOP-01",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "payment_fee": 2.62,
+          "contribution": 35.38,
+          "profit_per_order": 17.38,
+          "monthly_profit": 5064,
+          "orders_to_cover_fixed": 9,
+          "break_even_roas": 2.261164499717354,
+          "actual_roas": 4.444444444444445
+        }
+      }
+    },
+    {
+      "id": "SHOP-02",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 40,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "profit_per_order": -4.62,
+          "monthly_profit": -1536,
+          "orders_to_cover_fixed": null
+        },
+        "warnings": [
+          "NO_FIXED_COST_COVER"
+        ]
+      }
+    },
+    {
+      "id": "SHOP-03",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 0,
+        "orders_per_month": 300,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_roas": null,
+          "profit_per_order": 35.38,
+          "monthly_profit": 10464
+        },
+        "warnings": [
+          "ZERO_AD_SPEND"
+        ]
+      }
+    },
+    {
+      "id": "SHOP-04",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 0,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "monthly_profit": -150
+        }
+      }
+    },
+    {
+      "id": "SHOP-05",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 300,
+        "fixed_monthly": 0,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "monthly_profit": 5214,
+          "orders_to_cover_fixed": 0
+        }
+      }
+    },
+    {
+      "id": "SHOP-06",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "ad_cost_per_order": 18,
+        "orders_per_month": 2.5,
+        "fixed_monthly": 150,
+        "payment_pct": 2.9,
+        "fixed_payment_fee": 0.3,
+        "refund_pct": 5,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_COUNT"
+        }
+      }
+    }
+  ]
+}
